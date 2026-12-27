@@ -1,0 +1,16 @@
+{
+  "status":"partial",
+  "records":[
+    {"order_id":"0010","qty":2,"date":"2024-02-29"},
+    {"order_id":"0011","qty":9007199254740991,"date":"2026-01-01"},
+    {"order_id":"0013","qty":-9007199254740991,"date":"2026-01-01"},
+    {"order_id":"0017","qty":0,"date":"2026-01-01"}
+  ],
+  "warnings":[
+    {"code":"W_INVALID","position":3,"pointer":"/qty"},
+    {"code":"W_INVALID","position":5,"pointer":"/qty"},
+    {"code":"W_INVALID","position":6,"pointer":"/date"},
+    {"code":"W_INVALID","position":7,"pointer":"/qty"},
+    {"code":"W_INVALID","position":9,"pointer":"/qty"}
+  ]
+}

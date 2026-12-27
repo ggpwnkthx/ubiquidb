@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "format": "csv",
+  "fingerprint": "3e875668b623b3a26f71674b4305408a5bfb26a6845b978ea2d7f8c300824da1",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string"
+      },
+      "qty": {
+        "type": "integer"
+      },
+      "date": {
+        "type": "string",
+        "format": "date"
+      }
+    },
+    "required": [
+      "order_id",
+      "qty",
+      "date"
+    ],
+    "additionalProperties": false
+  },
+  "select": [
+    "rows",
+    "Order ID"
+  ],
+  "fields": {
+    "order_id": [
+      "column",
+      "Order ID"
+    ],
+    "qty": [
+      "integer",
+      [
+        "column",
+        "Qty"
+      ]
+    ],
+    "date": [
+      "date",
+      [
+        "column",
+        "Date"
+      ]
+    ]
+  }
+}

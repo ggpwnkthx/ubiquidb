@@ -1,0 +1,28 @@
+# UbiquiDB reference data
+
+Use these files without modification. Check UbiquiIR source locations and UbiquiQL results separately. The original expected files contain the records array only.
+Use specification 07 for the other result fields.
+
+| Input | Purpose |
+|---|---|
+| orders.csv | Discover a plan. Compare it with orders.plan.json. |
+| orders.expected.json | Check the records from orders.csv. |
+| learned.expected.json | Supply the renamed records to learn. |
+| repeat.csv | Check a second input with the same header. |
+| repeat.expected.json | Check the records from repeat.csv. |
+| drift.csv | Check a changed header. |
+| bad-row.csv | Check partial extraction with the stored plan. |
+| invalid.plan.json | Check an unknown operation. |
+| note.txt | Check the byte location of 0007 after a multibyte character. |
+| records.json | Check a pointer with a slash and a tilde. |
+| table.html | Check static extraction without script execution. |
+
+For records.json, use the pointer /0/a~1b~0c. The value must be 7.
+For table.html, check that the first data cell contains 0007.
+Generate malformed files, boundary cases, and PDF samples during the tests.
+
+## Backend comparison
+
+Use orders.plan.json with boundaries.csv. Compare status, records, and warnings with boundaries.expected.json.
+Check evidence separately. The fourth output record must refer to grid row 9.
+Use the same SQLite registry for both runs. See [VT3](../docs/specs/09-verification.md).
