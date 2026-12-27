@@ -1,0 +1,66 @@
+{
+  "definitions": [],
+  "events": [
+    {
+      "courier": [
+        {
+          "node": "n1",
+          "quote": "Rina",
+          "occurrence": 1
+        }
+      ],
+      "destination": [
+        {
+          "node": "n1",
+          "quote": "West Hall",
+          "occurrence": 1
+        }
+      ],
+      "item": [
+        {
+          "node": "n1",
+          "quote": "blankets",
+          "occurrence": 1
+        }
+      ],
+      "quantity": [
+        {
+          "node": "n1",
+          "quote": "12",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "courier": [
+        {
+          "node": "n1",
+          "quote": "Omar",
+          "occurrence": 1
+        }
+      ],
+      "destination": [
+        {
+          "node": "n1",
+          "quote": "Pine House",
+          "occurrence": 1
+        }
+      ],
+      "item": [
+        {
+          "node": "n1",
+          "quote": "coats",
+          "occurrence": 1
+        }
+      ],
+      "quantity": [
+        {
+          "node": "n1",
+          "quote": "8",
+          "occurrence": 1
+        }
+      ]
+    }
+  ],
+  "outcome": "ok"
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "format": "text",
+  "fingerprint": null,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "amount_charged": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "amount_charged"
+    ],
+    "additionalProperties": false
+  },
+  "select": [
+    "events"
+  ],
+  "fields": {
+    "amount_charged": [
+      "fact",
+      "Confirmed final charge"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "partial",
+  "records": [],
+  "evidence": {},
+  "warnings": [
+    {
+      "code": "W_AMBIGUOUS",
+      "position": 1,
+      "pointer": "/amount_charged"
+    }
+  ]
+}

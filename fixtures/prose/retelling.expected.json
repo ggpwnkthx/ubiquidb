@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "records": [
+    {
+      "technician": "Luis Ortiz",
+      "site": "Café Sol",
+      "equipment": "cooler",
+      "part": "thermostat",
+      "amount_charged": 185
+    }
+  ],
+  "evidence": {
+    "/0/technician": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 58,
+            "end": 68
+          }
+        ]
+      }
+    ],
+    "/0/site": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 42,
+            "end": 51
+          }
+        ]
+      }
+    ],
+    "/0/equipment": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 32,
+            "end": 38
+          }
+        ]
+      }
+    ],
+    "/0/part": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 82,
+            "end": 92
+          }
+        ]
+      }
+    ],
+    "/0/amount_charged": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 20,
+            "end": 23
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": []
+}

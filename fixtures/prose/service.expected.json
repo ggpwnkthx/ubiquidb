@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "records": [
+    {
+      "technician": "Maya Chen",
+      "site": "North Market",
+      "equipment": "freezer",
+      "part": "fan motor",
+      "amount_charged": 320
+    }
+  ],
+  "evidence": {
+    "/0/technician": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 17,
+            "end": 26
+          }
+        ]
+      }
+    ],
+    "/0/site": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 3,
+            "end": 15
+          }
+        ]
+      }
+    ],
+    "/0/equipment": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 57,
+            "end": 64
+          }
+        ]
+      }
+    ],
+    "/0/part": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 40,
+            "end": 49
+          }
+        ]
+      }
+    ],
+    "/0/amount_charged": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 116,
+            "end": 119
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": []
+}

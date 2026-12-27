@@ -73,3 +73,13 @@ Use the same document and source order for both backends.
 Assign a one-based position to each data row. Exclude the header from this count.
 Keep the original grid position for evidence. Data position 1 corresponds to grid row 2 in a CSV file.
 Keep the mapping from position and column to node ID in the core. Never derive an anchor from a query result.
+
+## UD6  Prose evidence
+
+Use a paragraph node for each nonempty line of prose. Assign n1 to the first such line.
+Keep internal spaces, punctuation, and original Unicode characters. Exclude line terminators from node text.
+Keep global byte offsets across line breaks and a leading byte order mark.
+Resolve a quote within one node. Add the UTF-8 byte length of the preceding text to the node start.
+Use the quote byte length to calculate the exclusive end. Verify the original byte slice.
+Store this smaller bytes anchor in evidence with the original node ID. Preserve the full node anchor.
+Use unmodified source bytes for each check. Never use JavaScript string indices as byte offsets.

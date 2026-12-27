@@ -1,0 +1,43 @@
+{
+  "definitions": [],
+  "events": [
+    {
+      "technician": [
+        {
+          "node": "n1",
+          "quote": "Luis Ortiz",
+          "occurrence": 1
+        }
+      ],
+      "site": [
+        {
+          "node": "n1",
+          "quote": "Café Sol",
+          "occurrence": 1
+        }
+      ],
+      "equipment": [
+        {
+          "node": "n1",
+          "quote": "cooler",
+          "occurrence": 1
+        }
+      ],
+      "part": [
+        {
+          "node": "n1",
+          "quote": "thermostat",
+          "occurrence": 1
+        }
+      ],
+      "amount_charged": [
+        {
+          "node": "n1",
+          "quote": "185",
+          "occurrence": 1
+        }
+      ]
+    }
+  ],
+  "outcome": "ok"
+}

@@ -1,0 +1,20 @@
+{
+  "definitions": [],
+  "events": [
+    {
+      "amount_charged": [
+        {
+          "node": "n1",
+          "quote": "180",
+          "occurrence": 1
+        },
+        {
+          "node": "n1",
+          "quote": "210",
+          "occurrence": 1
+        }
+      ]
+    }
+  ],
+  "outcome": "ok"
+}

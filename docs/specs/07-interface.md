@@ -14,10 +14,10 @@ type Options = {
   model?: string
   signal?: AbortSignal
 }
-parse(input: Input, options?: Options): Promise<UbiquiIRDocumentV1>
-discover(input: Input, options?: Options & {schema?: Schema}): Promise<UbiquiQLPlanV1>
+type ReadOptions = Options & {mode?: "auto" | "prose"}\nparse(input: Input, options?: ReadOptions): Promise<UbiquiIRDocumentV1>
+discover(input: Input, options?: ReadOptions & {schema?: Schema}): Promise<UbiquiQLPlanV1>
 learn(input: Input, expected: RecordValue[], options?: Options): Promise<UbiquiQLPlanV1>
-extract(input: Input, options?: Options & {plan?: UbiquiQLPlanV1, backend?: Backend}): Promise<Result>
+extract(input: Input, options?: ReadOptions & {plan?: UbiquiQLPlanV1, backend?: Backend}): Promise<Result>
 register(plan: UbiquiQLPlanV1, sample: Input, db: string, replace?: string): Promise<Receipt>
 rollback(id: string, sample: Input, db: string, replace: string): Promise<Receipt>
 ```
@@ -74,7 +74,7 @@ Return the result on standard output for a partial extraction.
 | 2 | E_USAGE, E_INPUT, E_DOCUMENT, E_OCR_REQUIRED |
 | 3 | E_PLAN, E_DISCOVERY, E_AMBIGUOUS, E_MISMATCH, E_CONFLICT |
 | 4 | Partial extraction |
-| 5 | E_LIMIT, E_CANCELLED, E_MODEL |
+| 5 | E_LIMIT, E_CANCELLED, E_MODEL, E_MODEL_REQUIRED |
 | 6 | E_DB, E_IO, E_INTERNAL |
 | 7 | E_BACKEND_UNAVAILABLE, E_BACKEND_UNSUPPORTED, E_BACKEND_FAILED |
 
@@ -100,3 +100,13 @@ const result = await extract("fixtures/repeat.csv", {
 
 Do not select DuckDB from a file size estimate. Do not change backends after an explicit request.
 See [DB2](11-duckdb.md) for error precedence.
+
+## IF6  Prose interface
+
+Support mode auto and prose on parse, discover, and extract. Use auto by default.
+Accept --mode auto or --mode prose on these three commands. Reject conflicting formats or plans with E_USAGE.
+Use --model EXE or the model option to select the local worker. Require it for semantic discovery and execution.
+Return E_MODEL_REQUIRED with exit 5 if it is absent. Use E_MODEL for an invalid worker response.
+Use method model for open prose extraction and explicit for a supplied semantic plan.
+Return backend native, planId null, and version 1. Include W_UNSUPPORTED in the field warning codes.
+Use NL5 for no-match and partial results. Write the inferred schema even when the caller supplied no field definitions.

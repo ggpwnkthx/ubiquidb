@@ -1,0 +1,12 @@
+{
+  "status": "partial",
+  "records": [],
+  "evidence": {},
+  "warnings": [
+    {
+      "code": "W_NO_MATCH",
+      "position": 0,
+      "pointer": ""
+    }
+  ]
+}

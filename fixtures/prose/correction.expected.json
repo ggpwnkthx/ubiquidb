@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "records": [
+    {
+      "origin": "Dover",
+      "destination": "Calais",
+      "departure": "15:10"
+    }
+  ],
+  "evidence": {
+    "/0/origin": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 30,
+            "end": 35
+          }
+        ]
+      }
+    ],
+    "/0/destination": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 40,
+            "end": 46
+          }
+        ]
+      }
+    ],
+    "/0/departure": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 113,
+            "end": 118
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": []
+}

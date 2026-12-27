@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "format": "text",
+  "fingerprint": null,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "technician": {
+        "type": "string"
+      },
+      "site": {
+        "type": "string"
+      },
+      "equipment": {
+        "type": "string"
+      },
+      "part": {
+        "type": "string"
+      },
+      "amount_charged": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "technician",
+      "site",
+      "equipment",
+      "part",
+      "amount_charged"
+    ],
+    "additionalProperties": false
+  },
+  "select": [
+    "events"
+  ],
+  "fields": {
+    "technician": [
+      "fact",
+      "Person who performed the repair"
+    ],
+    "site": [
+      "fact",
+      "Place where the repair took place"
+    ],
+    "equipment": [
+      "fact",
+      "Item that the technician repaired"
+    ],
+    "part": [
+      "fact",
+      "Component the technician replaced"
+    ],
+    "amount_charged": [
+      "fact",
+      "Actual repair charge, excluding estimates"
+    ]
+  }
+}

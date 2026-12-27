@@ -18,7 +18,7 @@ Do not change to a different adapter after a parse error.
 
 | Format | Input unit | UbiquiIR output and anchor |
 |---|---|---|
-| Text | Line with a nonempty label before the first colon | property with attrs.key and trimmed value, byte range of value |
+| Text | Line with a label under IN4 | property with attrs.key and trimmed value, byte range of value |
 | Text | Other nonempty line | paragraph with original text and byte range |
 | CSV | Header and records | table with attrs.headers, data rows, cells with attrs.key and grid location |
 | JSON | Object member | property with attrs.key and pointer |
@@ -50,3 +50,14 @@ Return E_INPUT for encrypted or damaged files.
 Read each sample twice. Compare the complete documents.
 Check the byte range after a multibyte character. Check each cell after a quoted newline.
 Check rotated PDF pages with a known text position. Allow a difference of two points per coordinate.
+
+## IN4  Prose selection
+
+Apply this rule before splitting a text line at a colon.
+A label must start with a Unicode letter. Permit letters, digits, spaces, underscores, and hyphens.
+Limit the label to six words and 48 characters. Require whitespace and a nonempty value after the colon.
+A time such as 14:30 and a URL do not qualify. Keep a line without a qualifying label as a paragraph.
+
+Use structural discovery when at least one qualifying label exists. Otherwise use NL2 for discover and extract.
+Use mode prose to keep all nonempty lines as paragraphs, even when a sentence resembles a label.
+An explicit semantic plan selects this mode automatically. Keep the PDF rules separate.

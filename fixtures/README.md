@@ -31,3 +31,21 @@ Use the same SQLite registry for both runs. See [VT3](../docs/specs/09-verificat
 
 Apply repair.plan.json to repair.txt with the native backend. Compare the records with repair.expected.json.
 Check all four observations in source order. Preserve the leading zeros in the work order.
+
+## Unlabeled prose
+
+Use files under prose/ for [VT6 and VT7](../docs/specs/09-verification.md). The earlier repair.txt tests the separate labeled path.
+Only the .txt file is source data. Keep all other files outside the live worker.
+
+| Stem | Meaning | Plan for apply |
+|---|---|---|
+| service | Separate an estimate from a bill. | service.plan.json |
+| retelling | Change the order, names, price, and phrasing. | service.plan.json |
+| deliveries | Extract two events and exclude a denied event. | deliveries.plan.json |
+| correction | Resolve a revised departure time. | correction.plan.json |
+| negation | Exclude a cancelled shipment. | negation.plan.json |
+| conflict | Withhold a disputed charge. | conflict.plan.json |
+
+Use each .reply.json as the simulated apply response. Use .infer.json for simulated open discovery where present.
+Use .expected.json to check status, records, warnings, and byte references. The explicit plans require every listed field.
+Open discovery leaves fields optional. Field names in reference data are examples. Never send them in an infer request.

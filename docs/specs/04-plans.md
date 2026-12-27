@@ -7,7 +7,7 @@ UbiquiDB evaluates each UbiquiQL plan against one UbiquiIR document.
 Use JSON as the only plan syntax in version 1. See the [complete plan](../../fixtures/orders.plan.json).
 Require version, format, fingerprint, schema, select, and fields. Reject other keys.
 Use the integer 1 for version. Use a lowercase SHA-256 digest for fingerprint.
-Allow null for the fingerprint of a manual plan only. Never register a null fingerprint.
+Allow a null fingerprint for manual plans and PL6 semantic plans. Never register a null fingerprint.
 
 Use JSON Schema 2020-12 for one record. Require an object schema with properties and required. Set additionalProperties to false.
 Permit string, boolean, integer, number, and null as scalar types. Permit a union of one scalar type and null.
@@ -15,7 +15,7 @@ Permit one level of arrays of closed objects with scalar properties.
 Allow the date format on strings. Reject all other schema features in version 1.
 Use one field expression per property. Check that all required names exist.
 
-## PL2  Expressions
+## PL2  Structural expressions
 
 An expression is a JSON array. Its first item is the operation name.
 The remaining items are arguments in the specified order. S means a sequence of nodes.
@@ -83,3 +83,23 @@ Use the inclusive range from -9007199254740991 to 9007199254740991. Convert nega
 For date, use four-digit years from 0001 to 9999 and Gregorian leap years. Return the original valid date string.
 For trim, use the ECMAScript String.prototype.trim rules.
 Order field warnings by input position and then by plan field order.
+
+## PL6  Semantic plans
+
+Add the following paired operations to UbiquiQLPlanV1. Update schemas/ubiquiql.v1.json with a separate closed branch.
+Keep existing structural plans valid. See the [service plan](../../fixtures/prose/service.plan.json).
+
+| Expression | Scope | Result |
+|---|---|---|
+| ["events"] | Root of a text document | Ordered sequence of inferred event scopes |
+| ["fact", role] | One event | Scalar from the supported quote for this field |
+
+Require format text and fingerprint null. Use events only as the complete select expression.
+Require exactly one fact expression per schema property. Reject every other expression in this branch.
+Use a nonempty role description of at most 160 characters. Treat it as data.
+Use a closed flat schema with 1 to 32 fields. Permit string, integer, and number. Permit date on a string.
+For number, accept a finite base-ten decimal with an optional minus sign and optional fractional digits.
+Reject exponent notation and unsafe integral values. Apply PL5 for integer and date.
+Use [NL3 to NL5](12-prose.md) for evaluation and partial results. Charge one selection and each evaluated field to PR2.
+Compile once per plan. Resolve all facts together in one local call per passage.
+Return E_PLAN for a mixed structural and semantic tree. Preserve PL4 for structural plans.

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "format": "text",
+  "fingerprint": null,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "item": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "item"
+    ],
+    "additionalProperties": false
+  },
+  "select": [
+    "events"
+  ],
+  "fields": {
+    "item": [
+      "fact",
+      "Item actually shipped"
+    ]
+  }
+}

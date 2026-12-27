@@ -134,3 +134,9 @@ Disable external access, automatic extension installation, and automatic extensi
 Verify the effective settings before ready. Prevent changes during execution.
 Allow no persistent database, disk spill, external SQL files, or SQLite attachments.
 Use the operating system restrictions in PR4 even when the database settings pass.
+
+## DB6  Semantic exclusions
+
+Reject events, fact, and automatic prose routing with E_BACKEND_UNSUPPORTED on a DuckDB request.
+Check this case before discovery in DB2 and before resolving either worker.
+Do not pass natural language to SQL. Keep the table tests independent of the model.

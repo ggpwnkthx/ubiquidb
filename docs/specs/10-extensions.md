@@ -25,3 +25,9 @@ Repeat the M4 regression tests for each release. Publish separate size and time 
 Repeat VT3 with each new adapter release. Keep new formats on the native backend until DB3 explicitly permits them.
 Require E_BACKEND_UNSUPPORTED for explicit DuckDB requests on these formats.
 Use the same SQLite database before and after the adapter installation. Check all active plan IDs.
+
+## EX2  Prose regression
+
+Keep the English plain text tests in every later release. Run VT7 after adapter changes.
+For future OCR and transcript extraction, preserve the original page or time anchor with each quote.
+Do not claim prose support for an adapter until its evidence tests pass.

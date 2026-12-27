@@ -1,0 +1,87 @@
+{
+  "definitions": [
+    {
+      "key": "courier",
+      "type": "string",
+      "role": "Person who delivered the items"
+    },
+    {
+      "key": "destination",
+      "type": "string",
+      "role": "Place that received the items"
+    },
+    {
+      "key": "item",
+      "type": "string",
+      "role": "Type of item delivered"
+    },
+    {
+      "key": "quantity",
+      "type": "integer",
+      "role": "Number of items delivered"
+    }
+  ],
+  "events": [
+    {
+      "courier": [
+        {
+          "node": "n1",
+          "quote": "Rina",
+          "occurrence": 1
+        }
+      ],
+      "destination": [
+        {
+          "node": "n1",
+          "quote": "West Hall",
+          "occurrence": 1
+        }
+      ],
+      "item": [
+        {
+          "node": "n1",
+          "quote": "blankets",
+          "occurrence": 1
+        }
+      ],
+      "quantity": [
+        {
+          "node": "n1",
+          "quote": "12",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "courier": [
+        {
+          "node": "n1",
+          "quote": "Omar",
+          "occurrence": 1
+        }
+      ],
+      "destination": [
+        {
+          "node": "n1",
+          "quote": "Pine House",
+          "occurrence": 1
+        }
+      ],
+      "item": [
+        {
+          "node": "n1",
+          "quote": "coats",
+          "occurrence": 1
+        }
+      ],
+      "quantity": [
+        {
+          "node": "n1",
+          "quote": "8",
+          "occurrence": 1
+        }
+      ]
+    }
+  ],
+  "outcome": "ok"
+}

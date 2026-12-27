@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "format": "text",
+  "fingerprint": null,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "origin": {
+        "type": "string"
+      },
+      "destination": {
+        "type": "string"
+      },
+      "departure": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "origin",
+      "destination",
+      "departure"
+    ],
+    "additionalProperties": false
+  },
+  "select": [
+    "events"
+  ],
+  "fields": {
+    "origin": [
+      "fact",
+      "Departure port"
+    ],
+    "destination": [
+      "fact",
+      "Arrival port"
+    ],
+    "departure": [
+      "fact",
+      "Corrected departure time"
+    ]
+  }
+}

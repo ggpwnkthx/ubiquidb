@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "format": "text",
+  "fingerprint": null,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "courier": {
+        "type": "string"
+      },
+      "destination": {
+        "type": "string"
+      },
+      "item": {
+        "type": "string"
+      },
+      "quantity": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "courier",
+      "destination",
+      "item",
+      "quantity"
+    ],
+    "additionalProperties": false
+  },
+  "select": [
+    "events"
+  ],
+  "fields": {
+    "courier": [
+      "fact",
+      "Person who delivered the items"
+    ],
+    "destination": [
+      "fact",
+      "Place that received the items"
+    ],
+    "item": [
+      "fact",
+      "Type of item delivered"
+    ],
+    "quantity": [
+      "fact",
+      "Number of items delivered"
+    ]
+  }
+}

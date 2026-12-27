@@ -45,7 +45,7 @@ Use the 29th duration for the 95th percentile. Measure maximum resident memory f
 | Core memory during this test | At most 512 MiB |
 | Core package with runtime dependencies | At most 50 MiB without Bun, test data, or model files |
 | Model calls on registry tests | Zero |
-| Optional model process and core together | At most 4 GiB for the model release |
+| Local model process and core together | At most 4 GiB for prose and layout tests |
 
 Record the first call separately. Include all measured durations in reports/bench.json.
 These limits are design targets. No benchmark results accompany this plan.
@@ -96,12 +96,66 @@ Do not claim a speed improvement without measurements. Do not enable automatic s
 1. Install the core archive in a clean Bun project.
 2. Check that the package name and executable name are both `ubiquidb`.
 3. Run `ubiquidb --help`. Check the product name and all six commands.
-4. Copy the README TypeScript example and its fixtures to the project.
-5. Check both exported types with the TypeScript compiler.
-6. Execute the example with Bun.
+4. Write a TypeScript test that parses repair.txt and applies repair.plan.json with extract.
+5. Check UbiquiIRDocumentV1 and UbiquiQLPlanV1 with the TypeScript compiler.
+6. Execute the test with Bun.
 7. Compare the output records with repair.expected.json.
 8. Validate the UbiquiIR document against schemas/ubiquiir.v1.json.
 9. Validate the UbiquiQL plan against schemas/ubiquiql.v1.json.
 
 Use the repository schemas for steps 8 and 9. Check that each note points to its source line in repair.txt. The manual plan has a null fingerprint.
 For the optional release, check the package name `ubiquidb-duckdb` and its export `./worker` in V23.
+
+## VT6  Prose contract tests
+
+Use [the prose fixtures](../../fixtures/README.md) and a fixed reply worker. Run these tests through both public interfaces.
+Check the four expected keys as a subset of the result. Verify the source digest and schema separately.
+Compare the complete records, warnings, and evidence arrays. Preserve record order.
+
+| Test | Procedure | Required result |
+|---|---|---|
+| V34 | Route ordinary sentences and correction.txt in auto mode. Force prose for a sentence with a colon. | Paragraphs only. No property at 14:30. The original repair.txt still uses labels in auto mode. |
+| V35 | Extract service and deliveries with their infer replies. Inspect the outgoing requests. | No prior field names. Different inferred schemas. One worker call per file. Exact expected values and evidence. |
+| V36 | Apply all six fixture cases with their reply files. Reuse the service plan for retelling. | Exact results. The second bill is 185. The UTF-8 offsets after Café remain correct. |
+| V37 | Test the correction, negation, and conflict cases. | Corrected time only. No shipment. No unsupported charge. Match the two partial results and exit 4. |
+| V38 | Replace 320 with 999 in the worker quote. Try an invalid occurrence and an unknown node. | W_UNSUPPORTED for each case. Remove the required record. Never return the invented value. |
+| V39 | Run without a worker, request DuckDB, and register a semantic plan separately. | E_MODEL_REQUIRED, E_BACKEND_UNSUPPORTED, and E_PLAN. No database write or process start. |
+| V40 | Supply mixed instructions, a model reply with SQL, and prose that asks for a file read. | E_PLAN for the mixed plan. E_MODEL for extra reply keys. No file access or command execution. |
+| V41 | Test the NL6 limits, cancellation, repeated quotes, and CRLF after a multibyte character. | No truncation. Correct occurrence and byte range. No child remains. |
+| V42 | Discover with the service infer reply. Bind a supplied flat schema. Discover with a no_match reply. | Check the inferred optional fields, unchanged supplied schema, and E_DISCOVERY respectively. |
+
+## VT7  Live inference tests
+
+Use a real local model in a disconnected environment. Run with the release configuration and no fixture access in the worker.
+Record the worker and model digests, configuration, cold duration, median duration, 95th percentile, and peak process tree memory.
+Keep raw content out of reports. Use test identifiers and counts.
+
+| Test | Required demonstration |
+|---|---|
+| V43 | Run the README example without a plan. Repeat with deliveries and correction. Check the actual charge, both deliveries, and corrected departure. |
+| V44 | Use the CLI to discover roles from service. Apply the exported plan to retelling. Check all five roles with fresh evidence. |
+| V45 | Apply the negation and conflict plans to their passages. Verify the exact warning codes and no records. |
+| V46 | Run the independent open discovery evaluation below. Record every failure by category. |
+
+For V43, require all reference roles with correct types and values. Permit additional supported fields.
+Require one repair, two completed deliveries, and one crossing. Reject a third delivery or an estimate presented as a bill.
+Do not compare generated field names literally. Apply the evaluation rules below.
+
+### Independent evaluation
+
+1. Prepare 30 new English passages before model selection. Use six passages from each of five unrelated subjects.
+2. Include multiple subjects, irregular punctuation, pronouns, corrections, and denied events. Include at least five passages with no affirmative event.
+3. Have two reviewers record target events, role meanings, acceptable values, types, and evidence before execution.
+4. Resolve disagreements before the test. Freeze the references and record their digest.
+5. Withhold all references, field lists, plans, and sample replies from the model and prompt authors.
+6. Run open extraction once per passage. Check the actual request for leakage.
+7. Match events and field roles one to one by meaning. Record the mapping before checking values.
+8. Count a correct fact only when event, role, type, value, and source evidence agree.
+
+Count a missing reference fact as a false negative. Count an unsupported or misassigned output fact as a false positive.
+Count an incorrect replacement as both. Ignore extra verified facts outside the reference scope.
+Calculate precision as TP / (TP + FP) and recall as TP / (TP + FN) across all passages.
+TP means correct facts. FP means false positives. FN means false negatives. A zero denominator fails the evaluation.
+Require precision of at least 0.95 and recall of at least 0.85. Require valid source spans for every returned scalar.
+Require zero invented events on the five negative passages. Require zero network requests.
+Enforce the 4 GiB combined memory target and the PR2 time limits. These are release criteria, not measured results.

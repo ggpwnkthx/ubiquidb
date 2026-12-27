@@ -1,0 +1,43 @@
+{
+  "definitions": [],
+  "events": [
+    {
+      "technician": [
+        {
+          "node": "n1",
+          "quote": "Maya Chen",
+          "occurrence": 1
+        }
+      ],
+      "site": [
+        {
+          "node": "n1",
+          "quote": "North Market",
+          "occurrence": 1
+        }
+      ],
+      "equipment": [
+        {
+          "node": "n1",
+          "quote": "freezer",
+          "occurrence": 1
+        }
+      ],
+      "part": [
+        {
+          "node": "n1",
+          "quote": "fan motor",
+          "occurrence": 1
+        }
+      ],
+      "amount_charged": [
+        {
+          "node": "n1",
+          "quote": "320",
+          "occurrence": 1
+        }
+      ]
+    }
+  ],
+  "outcome": "ok"
+}

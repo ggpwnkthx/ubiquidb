@@ -44,7 +44,7 @@ Use a mapping only if one source matches each requested field.
 Return E_AMBIGUOUS for multiple sources. Return E_DISCOVERY for no source.
 Do not insert example values as constants. Use a separate approval sample for an example plan. The operator selects this sample.
 
-## DI3  Optional model
+## DI3  Optional model for structured layouts
 
 Use a local executable that the operator selects with --model.
 Use an argument array without a shell. Use one UTF-8 JSON request and one JSON response per process.
@@ -53,7 +53,7 @@ Use null for an absent targetSchema. Include at most three sample records and 80
 Limit the request to 8192 bytes. Remove samples first if the request exceeds this limit.
 Never send file paths, environment secrets, or registry contents to the model.
 
-Use the model only after E_DISCOVERY. Do not use it after an input, protection, or ambiguity error.
+For structural plans, use the model only after E_DISCOVERY. Do not use it after an input, protection, or ambiguity error.
 Require one plan in the response. Reject extra text, unknown operations, and changes to a supplied schema.
 Check the format and fingerprint. Apply the same compiler and complete input tests as for other plans.
 Return E_MODEL on failure. Do not retry. Do not register a model response automatically.
@@ -69,3 +69,13 @@ Use the native backend to check proposed plans and example mappings.
 Use the requested backend for final extraction after discovery.
 Do not give the model access to a database or a SQL interface.
 Reject backend instructions in model output with E_MODEL.
+
+## DI5  Discovery without labels
+
+Route prose to [specification 12](12-prose.md) before DI1 sampling and the DI3 fallback.
+Send the complete passage. Do not supply fixed field names or a list of entity types.
+Infer the subject, number of records, field roles, types, and evidence in one response.
+Use infer for a request without a schema. Use bind for discover with a supplied flat schema.
+Reject unsupported supplied types with E_PLAN. Preserve the supplied required list.
+Do not apply DI1 sample frequency rules to semantic fields.
+Keep learn for structural examples. Return E_DISCOVERY for learn on unlabeled prose.

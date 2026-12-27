@@ -1,7 +1,7 @@
 # UbiquiDB sprint instructions
 
 Use one sprint for each group of deliverables. The sprint numbers specify order. They do not specify calendar dates.
-Each numbered core sprint requires the preceding numbered core sprint.
+Each numbered core sprint requires the preceding numbered core sprint. Include S06B between S06 and S07.
 S05A and S07A are additional DuckDB sprints. Their completion affects the DuckDB release only. Use the [verification cases](specs/09-verification.md) for completion tests.
 Keep earlier tests active. Record the commands, exit codes, and remaining defects in reports/SNN.md.
 Use the full sprint ID in each file name. For example, use reports/S05A.md. Do not mark a test as successful if the test did not run.
@@ -90,7 +90,7 @@ Require a successful compatibility report and matching sample results before S07
 
 ## S06
 
-### Local model interface
+### Local worker and optional layout inference
 
 1. Implement DI3 and the model process controls in PR3.
 2. Supply the fixed response process.
@@ -102,16 +102,35 @@ Deliver src/model/, examples/model/, tests/model.test.ts, and reports/model.json
 Pass V12 and V20. Repeat V08 with a model call counter.
 Record any missing model files in the report. Continue core work independently.
 
+## S06B
+
+### Open discovery from natural language
+
+Start after S06. Complete this sprint before S07. Use [specification 12](specs/12-prose.md).
+
+1. Implement IN4, UD6, and automatic mode selection.
+2. Add the PL6 branch to the schema and compiler.
+3. Implement the version 2 worker protocol in TypeScript for Bun.
+4. Bind each value to exact UTF-8 source bytes. Keep competing claims separate.
+5. Implement the infer, bind, and apply paths and the RG6 registry exclusion.
+6. Add the six prose cases to the library and command tests.
+7. Freeze the independent evaluation data before model selection.
+8. Supply one working local model adapter with reproducible setup instructions.
+
+Deliver src/prose/, src/model/prose.ts, schemas/prose-request.v2.json, schemas/prose-response.v2.json, tests/prose/, and examples/prose/.
+Deliver the private evaluation manifest digest and the scoring guide. Keep the reference data outside the package.
+Pass V34 to V42. Complete M3B. Continue integration if model files are missing. Keep the release incomplete.
+
 ## S07
 
 ### UbiquiDB package and protection checks
 
-1. Complete all commands and public exports in IF1 to IF5.
+1. Complete all commands and public exports in IF1 to IF6.
 2. Apply PR1 to PR3 to every entry point.
 3. Generate the declarations and the distribution files.
 4. Install the package in a clean test directory.
 5. Implement the DB2 and DB3 selection checks in the core.
-6. Run the core README commands from the repository root.
+6. Run V33 without a model. Run the README commands with the local worker for V44.
 
 Deliver dist/, tests/cli.test.ts, tests/limits.test.ts, and reports/package.md.
 Pass V13, V14, V21, V22, V25, V26, and V33. Check the standard streams and exit codes for every command.
@@ -140,7 +159,9 @@ Pass V21 to V32. Record the exact backend and error code for each run.
 3. Run bun run bench on the reference machine.
 4. Compare each measurement with its limit.
 5. Run bun run bench:duckdb after S07A.
-6. Prepare separate release decisions for the core, DuckDB, and the optional model.
+6. Run bun run verify:prose with network access disabled.
+7. Check V43 to V46 and deliver reports/prose.json.
+8. Record separate decisions for UbiquiDB, DuckDB, and the optional layout model.
 
 Deliver bench/, reports/bench.json, reports/M4.md, artifacts/ubiquidb.tgz, and its SHA-256 digest.
 For DuckDB, deliver reports/duckdb-bench.json and the optional archive digest.

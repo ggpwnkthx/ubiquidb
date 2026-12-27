@@ -54,3 +54,12 @@ Apply the process controls in PR3 to the optional worker. Restrict access to the
 Pass table batches through pipes. Do not pass paths, credentials, or source files.
 Limit the worker process tree to 512 MiB. Apply the database limits in [DB5](11-duckdb.md).
 Return E_LIMIT if the isolation check fails. Stop the worker before returning any fatal error.
+
+## PR5  Prose controls
+
+Use NL6 for the prose message limits. Apply PR3 to the prose worker.
+Treat quoted commands and model output as untrusted text. Never execute a proposed operation outside PL6.
+Do not include file paths, filenames, fixture names, database data, or secrets from the environment in the request.
+Restrict the worker to the model and runtime files. Do not give it access to the source directory.
+Do not log passages, candidate values, inferred names, or quotations.
+Report aggregate timing, memory, test IDs, and error codes only.

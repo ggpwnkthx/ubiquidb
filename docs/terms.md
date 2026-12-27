@@ -32,3 +32,14 @@ Use a maximum of 20 words for a procedural sentence. Use a maximum of 25 words f
 Keep code, literal data, and interface names unchanged.
 Use “must” for a requirement. Use “can” for a capability or a possibility.
 Check technical names and verbs against the project vocabulary and the STE dictionary before publication.
+
+## Natural language terms
+
+| Term | Meaning |
+|---|---|
+| Prose | Ordinary writing without a required field layout |
+| Role | Description of what a field means in a record |
+| Event | One occurrence or subject that a record describes |
+| Candidate quote | Exact source text that can support a proposed value |
+| Semantic plan | UbiquiQL plan that selects events and reads facts by meaning |
+| Open discovery | Inference with no supplied schema, examples, or target fields |

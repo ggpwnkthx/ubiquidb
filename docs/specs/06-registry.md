@@ -71,3 +71,11 @@ Do not store generated SQL, source rows, or backend settings in SQLite.
 Open an existing registry for extraction in read-only mode. Return E_IO for a missing registry.
 Create a database only during registration. Close the read transaction before execution.
 Never give the DuckDB process a registry path or an open database handle.
+
+## RG6  Prose plans
+
+Apply RG1 to RG5 to structural plans. Never identify a prose format by an empty label list.
+Bypass registry lookup and writes for prose, even if the caller supplies a database option.
+Use a null fingerprint and a null planId. Reject semantic registration with E_PLAN before any write.
+Use discover to export a plan. Use --plan and --model for explicit reuse.
+Evaluate the current text on every call. Do not persist model answers or quotes.

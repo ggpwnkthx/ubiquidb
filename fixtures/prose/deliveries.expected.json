@@ -1,0 +1,116 @@
+{
+  "status": "ok",
+  "records": [
+    {
+      "courier": "Rina",
+      "destination": "West Hall",
+      "item": "blankets",
+      "quantity": 12
+    },
+    {
+      "courier": "Omar",
+      "destination": "Pine House",
+      "item": "coats",
+      "quantity": 8
+    }
+  ],
+  "evidence": {
+    "/0/courier": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 0,
+            "end": 4
+          }
+        ]
+      }
+    ],
+    "/0/destination": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 30,
+            "end": 39
+          }
+        ]
+      }
+    ],
+    "/0/item": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 18,
+            "end": 26
+          }
+        ]
+      }
+    ],
+    "/0/quantity": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 15,
+            "end": 17
+          }
+        ]
+      }
+    ],
+    "/1/courier": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 48,
+            "end": 52
+          }
+        ]
+      }
+    ],
+    "/1/destination": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 69,
+            "end": 79
+          }
+        ]
+      }
+    ],
+    "/1/item": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 60,
+            "end": 65
+          }
+        ]
+      }
+    ],
+    "/1/quantity": [
+      {
+        "node": "n1",
+        "anchors": [
+          {
+            "kind": "bytes",
+            "start": 58,
+            "end": 59
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": []
+}

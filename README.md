@@ -1,101 +1,82 @@
 # UbiquiDB
 
-UbiquiDB is a local data extraction engine for TypeScript and Bun. It turns files into structured records and traces each value back to its source.
+UbiquiDB is a local extraction engine for TypeScript and Bun. It is designed to turn ordinary writing into typed records, even when you do not know the field names in advance.
 
-**Project status:** This repository contains the specifications and example data. The library and command-line tool are not yet implemented.
+**Status** — This repository contains specifications and test data. The examples show the planned interface and expected results. The engine is not yet implemented.
 
-## From a field note to a maintenance record
+## From a paragraph to a record
 
-A technician sends this [note](fixtures/repair.txt) after a freezer alarm. The dispatcher needs a follow-up date and the original observations for the next shift.
+Suppose a technician sends this [message](fixtures/prose/service.txt).
 
-```text
-The freezer was warm again when I arrived. The alarm had stopped on its own.
+> At North Market, Maya Chen replaced the fan motor in the freezer. The estimate was $450, but the shop charged only $320.
 
-Site: North Market
-I found ice around the fan and cleared it. The fan started turning again.
+There are no headings, labels, or table columns. You supply the text and a local model. UbiquiDB identifies the repair, proposes field names and types, and extracts the values.
 
-Work order: 00482
-The display read -18 °C, but my probe still read -11 °C.
-
-Recheck: 2026-01-18
-Leave the ticket open until the morning crew checks both readings.
-```
-
-A [UbiquiQL plan](fixtures/repair.plan.json) reads the three labeled values and collects the other lines in order. Here is the [expected record](fixtures/repair.expected.json) in the result’s `records` array.
+One valid result for `records` is shown below.
 
 ```json
 [
   {
-    "ticket": "00482",
+    "technician": "Maya Chen",
     "site": "North Market",
-    "recheck": "2026-01-18",
-    "notes": [
-      { "text": "The freezer was warm again when I arrived. The alarm had stopped on its own." },
-      { "text": "I found ice around the fan and cleared it. The fan started turning again." },
-      { "text": "The display read -18 °C, but my probe still read -11 °C." },
-      { "text": "Leave the ticket open until the morning crew checks both readings." }
-    ]
+    "equipment": "freezer",
+    "part": "fan motor",
+    "amount_charged": 320
   }
 ]
 ```
 
-The dispatcher can use `recheck` to schedule a visit. The next technician can trace each observation to the original text. Both temperatures stay in the record, and the plan makes no assumption about which reading is correct.
+The distinction between the two prices matters. The shop estimated $450 and charged $320. A rule that takes the first number would give the wrong answer.
 
-The plan uses one rule for the free-form notes. It finds each paragraph and copies its text into a separate entry.
+The [expected result](fixtures/prose/service.expected.json) includes the source location of every value. The digits `320` start at byte 116 and end just before byte 119. You can inspect the surrounding sentence to check what they mean.
 
-```json
-["map", ["find", "paragraph"], { "text": ["text"] }]
-```
+## Try a different subject
 
-For this [text reader](docs/specs/03-input.md), each nonempty line without a label is a paragraph. A line such as `Recheck: 2026-01-18` supplies a field. If the technician writes “check again tomorrow” in a sentence, the plan keeps that sentence as a note. It cannot infer the required date.
+> Rina delivered 12 blankets to West Hall. Later, Omar took 8 coats to Pine House. Nobody delivered the 4 tents.
 
-## How UbiquiDB works
+Here the useful fields change. The [expected records](fixtures/prose/deliveries.expected.json) describe two deliveries.
 
-1. **Read the file.** UbiquiDB converts it into a [UbiquiIR document](docs/specs/02-document.md). Each value retains its location in the original file.
-2. **Choose the rules.** UbiquiDB can infer a [UbiquiQL plan](docs/specs/04-plans.md) from a sample, a supplied schema, or example records. A plan is a JSON file that you can read and edit.
-3. **Check the records.** UbiquiDB applies the plan and checks each record against the schema. It reports invalid values and lists source data that the plan did not use.
-4. **Reuse approved plans.** A local [SQLite registry](docs/specs/06-registry.md) stores approved plans and their revisions. UbiquiDB selects a plan when the file structure matches.
+| Courier | Destination | Item | Quantity |
+|---|---|---|---:|
+| Rina | West Hall | blankets | 12 |
+| Omar | Pine House | coats | 8 |
 
-The first release targets UTF-8 text, CSV, JSON, static HTML, and PDFs with a text layer. See [input formats](docs/specs/03-input.md) for details.
+The tents have no delivery record. The last sentence says nobody delivered them. If two statements conflict, UbiquiDB must flag the conflict instead of choosing a value without evidence.
+
+See the [prose fixtures](fixtures/README.md#unlabeled-prose) for corrections, cancellations, and conflicting reports.
 
 ## Planned TypeScript API
 
-Use the same plan for other field notes with these labels. The observations can change in length and order.
+The first call needs no schema, list of entities, example result, or extraction plan. Set `UBIQUIDB_MODEL` to the path of a compatible local worker.
 
 ```ts
-import { extract, parse } from "ubiquidb"
-import type { UbiquiIRDocumentV1, UbiquiQLPlanV1 } from "ubiquidb"
+import { extract } from "ubiquidb"
 
-const input = "fixtures/repair.txt"
-const plan: UbiquiQLPlanV1 = await Bun.file("fixtures/repair.plan.json").json()
-const document: UbiquiIRDocumentV1 = await parse(input)
-const result = await extract(input, { plan })
+const model = Bun.env.UBIQUIDB_MODEL
+if (!model) throw new Error("Set UBIQUIDB_MODEL to the local worker path")
 
-console.log(result.records)
-console.log(result.evidence, document.source)
+const result = await extract("fixtures/prose/service.txt", { model })
+console.log(result.schema, result.records, result.evidence, result.warnings)
 ```
 
-## Planned command-line interface
-
-Apply the same plan from the repository root.
+To process similar messages, save the field definitions and use them on [another technician’s report](fixtures/prose/retelling.txt). The model reads the new wording and finds new values.
 
 ```sh
-bun run ubiquidb extract fixtures/repair.txt --plan fixtures/repair.plan.json
+bun run ubiquidb discover fixtures/prose/service.txt --model "$UBIQUIDB_MODEL" > repair-plan.json
+bun run ubiquidb extract fixtures/prose/retelling.txt --plan repair-plan.json --model "$UBIQUIDB_MODEL"
 ```
 
-To inspect the source locations and see which lines became paragraphs, run the parser separately.
+See the [example plan](fixtures/prose/service.plan.json) and the [command reference](docs/specs/07-interface.md).
 
-```sh
-bun run ubiquidb parse fixtures/repair.txt
-```
+## How it works
 
-See the [interface reference](docs/specs/07-interface.md) for options, result fields, and exit codes.
+- **[UbiquiIR](docs/specs/02-document.md)** preserves the source text and the location of each passage.
+- **[UbiquiQL](docs/specs/04-plans.md)** describes the fields to extract. A prose plan describes each field’s meaning. A table plan can select a column directly.
+- **[Local inference](docs/specs/12-prose.md)** proposes fields and identifies supporting text. UbiquiDB checks the source references and types. A matching quote alone cannot prove that the model interpreted it correctly.
 
-## Offline execution
+The first release targets English prose in UTF-8 text files. The [other readers](docs/specs/03-input.md) cover labeled text, CSV, JSON, static HTML, and PDFs with a text layer.
 
-The default TypeScript interpreter runs plans in Bun. An optional local language model can help [discover a plan](docs/specs/05-discovery.md) for an unfamiliar layout. Reusing an approved plan requires no model call.
-
-The optional [DuckDB backend](docs/specs/11-duckdb.md) runs eligible table operations in memory. SQLite continues to store the plans. Both backends use the same validation and source references.
+The TypeScript interpreter can process structured files without a model. SQLite stores approved structural plans. The optional [DuckDB backend](docs/specs/11-duckdb.md) handles eligible tables. Prose extraction runs locally and requires a model for each new passage.
 
 ## License
 

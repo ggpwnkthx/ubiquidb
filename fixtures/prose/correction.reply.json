@@ -1,0 +1,29 @@
+{
+  "definitions": [],
+  "events": [
+    {
+      "origin": [
+        {
+          "node": "n1",
+          "quote": "Dover",
+          "occurrence": 1
+        }
+      ],
+      "destination": [
+        {
+          "node": "n1",
+          "quote": "Calais",
+          "occurrence": 1
+        }
+      ],
+      "departure": [
+        {
+          "node": "n1",
+          "quote": "15:10",
+          "occurrence": 1
+        }
+      ]
+    }
+  ],
+  "outcome": "ok"
+}

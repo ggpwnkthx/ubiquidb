@@ -67,3 +67,10 @@ Run these additional commands from the repository root after S07A.
 | bun run bench:duckdb | Write comparative results to reports/duckdb-bench.json. |
 
 Keep bun run verify operational in a clean core installation. Keep the optional tests in the separate package.
+
+## RT5  Prose extraction
+
+Add src/prose/ for routing, field inference, event validation, and evidence resolution.
+Keep the worker protocol in src/model/. Keep model dependencies outside the core installation.
+Add bun run verify:prose for the disconnected model tests in VT7. Write reports/prose.json.
+Run protocol tests with bun test without model weights.
