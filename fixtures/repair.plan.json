@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "format": "text",
+  "fingerprint": null,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "ticket": {
+        "type": "string"
+      },
+      "site": {
+        "type": "string"
+      },
+      "recheck": {
+        "type": "string",
+        "format": "date"
+      },
+      "notes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "ticket",
+      "site",
+      "recheck",
+      "notes"
+    ],
+    "additionalProperties": false
+  },
+  "select": [
+    "root"
+  ],
+  "fields": {
+    "ticket": [
+      "field",
+      "Work order"
+    ],
+    "site": [
+      "field",
+      "Site"
+    ],
+    "recheck": [
+      "date",
+      [
+        "field",
+        "Recheck"
+      ]
+    ],
+    "notes": [
+      "map",
+      [
+        "find",
+        "paragraph"
+      ],
+      {
+        "text": [
+          "text"
+        ]
+      }
+    ]
+  }
+}

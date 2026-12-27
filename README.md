@@ -4,34 +4,50 @@ UbiquiDB is a local data extraction engine for TypeScript and Bun. It turns file
 
 **Project status:** This repository contains the specifications and example data. The library and command-line tool are not yet implemented.
 
-## One plan for recurring files
+## From a field note to a maintenance record
 
-Suppose a supplier sends a new order file every day. You need to preserve leading zeros in order IDs, convert quantities to integers, and check dates.
+A technician sends this [note](fixtures/repair.txt) after a freezer alarm. The dispatcher needs a follow-up date and the original observations for the next shift.
 
-UbiquiDB lets you define those rules once in a reusable extraction plan. You can inspect the plan before you approve it. When a file arrives with different headers, UbiquiDB detects the change before it applies the stored rules.
+```text
+The freezer was warm again when I arrived. The alarm had stopped on its own.
 
-The [sample order file](fixtures/repeat.csv) contains one order.
+Site: North Market
+I found ice around the fan and cleared it. The fan started turning again.
 
-```csv
-Order ID,Qty,Date
-0009,4,2026-01-17
+Work order: 00482
+The display read -18 °C, but my probe still read -11 °C.
+
+Recheck: 2026-01-18
+Leave the ticket open until the morning crew checks both readings.
 ```
 
-The [order plan](fixtures/orders.plan.json) specifies how to read each field. These are the [expected records](fixtures/repeat.expected.json).
+A [UbiquiQL plan](fixtures/repair.plan.json) reads the three labeled values and collects the other lines in order. Here is the [expected record](fixtures/repair.expected.json) in the result’s `records` array.
 
 ```json
 [
   {
-    "order_id": "0009",
-    "qty": 4,
-    "date": "2026-01-17"
+    "ticket": "00482",
+    "site": "North Market",
+    "recheck": "2026-01-18",
+    "notes": [
+      { "text": "The freezer was warm again when I arrived. The alarm had stopped on its own." },
+      { "text": "I found ice around the fan and cleared it. The fan started turning again." },
+      { "text": "The display read -18 °C, but my probe still read -11 °C." },
+      { "text": "Leave the ticket open until the morning crew checks both readings." }
+    ]
   }
 ]
 ```
 
-The full result also identifies the source of each value. For example, `order_id` comes from row 2, column 1 of the CSV file.
+The dispatcher can use `recheck` to schedule a visit. The next technician can trace each observation to the original text. Both temperatures stay in the record, and the plan makes no assumption about which reading is correct.
 
-If a quantity contains `two` instead of an integer, UbiquiDB reports the affected record and field. It keeps the valid records and marks the result as partial. See the [invalid quantity example](fixtures/bad-row.csv).
+The plan uses one rule for the free-form notes. It finds each paragraph and copies its text into a separate entry.
+
+```json
+["map", ["find", "paragraph"], { "text": ["text"] }]
+```
+
+For this [text reader](docs/specs/03-input.md), each nonempty line without a label is a paragraph. A line such as `Recheck: 2026-01-18` supplies a field. If the technician writes “check again tomorrow” in a sentence, the plan keeps that sentence as a note. It cannot infer the required date.
 
 ## How UbiquiDB works
 
@@ -44,34 +60,33 @@ The first release targets UTF-8 text, CSV, JSON, static HTML, and PDFs with a te
 
 ## Planned TypeScript API
 
-This example uses [the first order file](fixtures/orders.csv) to discover a plan. It applies the plan to a second file with the same columns.
+Use the same plan for other field notes with these labels. The observations can change in length and order.
 
 ```ts
-import { discover, extract, parse } from "ubiquidb"
+import { extract, parse } from "ubiquidb"
 import type { UbiquiIRDocumentV1, UbiquiQLPlanV1 } from "ubiquidb"
 
-const sample = "fixtures/orders.csv"
-const document: UbiquiIRDocumentV1 = await parse(sample)
-const plan: UbiquiQLPlanV1 = await discover(sample)
-const result = await extract("fixtures/repeat.csv", { plan })
+const input = "fixtures/repair.txt"
+const plan: UbiquiQLPlanV1 = await Bun.file("fixtures/repair.plan.json").json()
+const document: UbiquiIRDocumentV1 = await parse(input)
+const result = await extract(input, { plan })
 
-console.log(document.source.format, result.records)
+console.log(result.records)
+console.log(result.evidence, document.source)
 ```
 
 ## Planned command-line interface
 
-Create a candidate plan and check its output.
+Apply the same plan from the repository root.
 
 ```sh
-bun run ubiquidb discover fixtures/orders.csv > candidate.json
-bun run ubiquidb extract fixtures/orders.csv --plan candidate.json
+bun run ubiquidb extract fixtures/repair.txt --plan fixtures/repair.plan.json
 ```
 
-After you review the plan, register it and process the next file.
+To inspect the source locations and see which lines became paragraphs, run the parser separately.
 
 ```sh
-bun run ubiquidb register candidate.json --sample fixtures/orders.csv --db plans.db
-bun run ubiquidb extract fixtures/repeat.csv --db plans.db
+bun run ubiquidb parse fixtures/repair.txt
 ```
 
 See the [interface reference](docs/specs/07-interface.md) for options, result fields, and exit codes.

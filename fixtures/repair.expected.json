@@ -1,0 +1,21 @@
+[
+  {
+    "ticket": "00482",
+    "site": "North Market",
+    "recheck": "2026-01-18",
+    "notes": [
+      {
+        "text": "The freezer was warm again when I arrived. The alarm had stopped on its own."
+      },
+      {
+        "text": "I found ice around the fan and cleared it. The fan started turning again."
+      },
+      {
+        "text": "The display read -18 °C, but my probe still read -11 °C."
+      },
+      {
+        "text": "Leave the ticket open until the morning crew checks both readings."
+      }
+    ]
+  }
+]

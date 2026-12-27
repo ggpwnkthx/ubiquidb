@@ -62,7 +62,7 @@ Use the core installation for V21, V22, V25, and V26. Use the optional installat
 |---|---|---|
 | V21 | Inspect the core dependency tree. Run the default and explicit native modes. | No DuckDB dependency or worker. Identical results. |
 | V22 | Request DuckDB for orders.csv without the package. | E_BACKEND_UNAVAILABLE, exit 7, empty standard output. |
-| V23 | Run DB1 and the README example with the package. | Worker starts under Bun. The result reports duckdb. |
+| V23 | Run DB1. Extract orders.csv with orders.plan.json and --backend duckdb. | Worker starts under Bun. The result reports duckdb. |
 | V24 | Compare both paths on orders.csv, repeat.csv, bad-row.csv, and boundaries.csv. | Equal results except backend. Compare warning order, IDs, evidence, and exit codes. |
 | V25 | Use the text label plan on note.txt. Use a CSV plan with firstValid. | Native succeeds. DuckDB returns E_BACKEND_UNSUPPORTED without starting a worker. |
 | V26 | Use a changed header and an invalid plan. Put a backend key in a plan. | E_MISMATCH, E_PLAN, and E_PLAN before worker startup. |
@@ -99,9 +99,9 @@ Do not claim a speed improvement without measurements. Do not enable automatic s
 4. Copy the README TypeScript example and its fixtures to the project.
 5. Check both exported types with the TypeScript compiler.
 6. Execute the example with Bun.
-7. Compare the output records with repeat.expected.json.
+7. Compare the output records with repair.expected.json.
 8. Validate the UbiquiIR document against schemas/ubiquiir.v1.json.
 9. Validate the UbiquiQL plan against schemas/ubiquiql.v1.json.
 
-Use the repository schemas for steps 8 and 9. Require the original version 1 fingerprint in orders.plan.json.
+Use the repository schemas for steps 8 and 9. Check that each note points to its source line in repair.txt. The manual plan has a null fingerprint.
 For the optional release, check the package name `ubiquidb-duckdb` and its export `./worker` in V23.

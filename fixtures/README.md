@@ -26,3 +26,8 @@ Generate malformed files, boundary cases, and PDF samples during the tests.
 Use orders.plan.json with boundaries.csv. Compare status, records, and warnings with boundaries.expected.json.
 Check evidence separately. The fourth output record must refer to grid row 9.
 Use the same SQLite registry for both runs. See [VT3](../docs/specs/09-verification.md).
+
+## Field note
+
+Apply repair.plan.json to repair.txt with the native backend. Compare the records with repair.expected.json.
+Check all four observations in source order. Preserve the leading zeros in the work order.
