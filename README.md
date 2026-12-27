@@ -1,95 +1,50 @@
 # UbiquiDB
 
-Build plan 1.2 · TypeScript · Bun · Offline operation
+UbiquiDB is a local data extraction engine for TypeScript and Bun. It turns files into structured records and traces each value back to its source.
 
-UbiquiDB converts files into records. It keeps a reference to the source of each value.
-Each adapter converts input into a UbiquiIR document. A UbiquiQL plan specifies how to extract records from that document.
-UbiquiDB can discover a plan from a sample and check it before reuse.
+**Project status:** This repository contains the specifications and example data. The library and command-line tool are not yet implemented.
 
-This package contains requirements and test data. The commands below specify the interface for the completed software.
+## One plan for recurring files
 
-## Start here
+Suppose a supplier sends a new order file every day. You need to preserve leading zeros in order IDs, convert quantities to integers, and check dates.
 
-1. Read the [terms and writing rules](docs/terms.md).
-2. Read the specifications in numerical order.
-3. Start [sprint S01](docs/sprints.md#s01).
-4. Complete the tests for each sprint.
-5. Record the results in the [milestone report](docs/milestones.md).
-6. Stop the affected release if a required test fails.
+UbiquiDB lets you define those rules once in a reusable extraction plan. You can inspect the plan before you approve it. When a file arrives with different headers, UbiquiDB detects the change before it applies the stored rules.
 
-Use the numbered specifications for interface decisions. Use the test files to check those decisions.
-If a test contradicts a specification, record the difference before you change the test.
+The [sample order file](fixtures/repeat.csv) contains one order.
 
-## Project names
-
-| Name | Purpose | Identifier |
-|---|---|---|
-| UbiquiDB | Local extraction engine, library, and command | `ubiquidb` |
-| UbiquiIR | Document format with source locations | `UbiquiIRDocumentV1` |
-| UbiquiQL | Extraction language with JSON instructions | `UbiquiQLPlanV1` |
-| UbiquiDB DuckDB backend | Optional execution package | `ubiquidb-duckdb` |
-
-Revision 1.2 changes the names in the build plan. Keep version 1 for documents, plans, and the registry.
-Use [the naming checks](docs/specs/09-verification.md#vt5) before release.
-
-## Execution
-
-SQLite stores all persistent internal state. The TypeScript interpreter runs every plan by default.
-Install the optional DuckDB package to execute table operations in memory.
-Both paths use the same plan, schema, and evidence rules. Existing version 1 plans need no migration.
-
-Use [specification 11](docs/specs/11-duckdb.md) with specifications 04 and 07.
-Complete S05A and S07A for the DuckDB deliverable. Keep the core installation independent.
-
-## First release
-
-Support UTF-8 text, CSV, JSON, static HTML, and PDF files with a text layer.
-Infer fields from labels, tables, and objects. Keep other content in the document tree.
-Make the local language model optional. Keep the original file separate from the records.
-
-An operator can supply a schema. An operator can also supply an example result.
-The engine can then propose a plan. The operator controls the plans that enter the registry.
-
-| Document | Deliverable |
-|---|---|
-| [01 Runtime](docs/specs/01-runtime.md) | Bun package and module boundaries |
-| [02 UbiquiIR](docs/specs/02-document.md) | Document structure and source locations |
-| [03 Input](docs/specs/03-input.md) | Five file readers and format checks |
-| [04 UbiquiQL](docs/specs/04-plans.md) | Plan syntax, compiler, and interpreter |
-| [05 Discovery](docs/specs/05-discovery.md) | Schema discovery, examples, and local model |
-| [06 Registry](docs/specs/06-registry.md) | Plan selection, checks, and recovery |
-| [07 Interface](docs/specs/07-interface.md) | TypeScript functions, commands, and errors |
-| [08 Protection](docs/specs/08-protection.md) | Limits, isolation, and data control |
-| [09 Verification](docs/specs/09-verification.md) | Test cases and performance limits |
-| [10 Extensions](docs/specs/10-extensions.md) | Further formats and release conditions |
-| [11 DuckDB](docs/specs/11-duckdb.md) | Execution rules, SQL generation, and process controls |
-
-## Example operation
-
-Use the repository root as the current directory. Run these commands after sprint S07.
-
-```sh
-bun run ubiquidb discover fixtures/orders.csv > candidate.json
-bun run ubiquidb extract fixtures/orders.csv --plan candidate.json
-bun run ubiquidb register candidate.json --sample fixtures/orders.csv --db plans.db
-bun run ubiquidb extract fixtures/repeat.csv --db plans.db
+```csv
+Order ID,Qty,Date
+0009,4,2026-01-17
 ```
 
-The last command must use the stored plan. The first record must contain order number `0009`.
-The result must show the source of that number. No command needs a network connection.
+The [order plan](fixtures/orders.plan.json) specifies how to read each field. These are the [expected records](fixtures/repeat.expected.json).
 
-After S07A, install the optional package as specified in DB1. Repeat the extraction with the same SQLite registry.
-
-```sh
-bun run ubiquidb extract fixtures/repeat.csv --db plans.db --backend duckdb
+```json
+[
+  {
+    "order_id": "0009",
+    "qty": 4,
+    "date": "2026-01-17"
+  }
+]
 ```
 
-Check that the result contains the same plan ID, records, and evidence. The backend field must contain duckdb.
-Omit --backend to use the TypeScript interpreter. A request for DuckDB must fail if the package is absent.
+The full result also identifies the source of each value. For example, `order_id` comes from row 2, column 1 of the CSV file.
 
-## TypeScript example
+If a quantity contains `two` instead of an integer, UbiquiDB reports the affected record and field. It keeps the valid records and marks the result as partial. See the [invalid quantity example](fixtures/bad-row.csv).
 
-Use this example in a Bun project with the UbiquiDB package and the sample files.
+## How UbiquiDB works
+
+1. **Read the file.** UbiquiDB converts it into a [UbiquiIR document](docs/specs/02-document.md). Each value retains its location in the original file.
+2. **Choose the rules.** UbiquiDB can infer a [UbiquiQL plan](docs/specs/04-plans.md) from a sample, a supplied schema, or example records. A plan is a JSON file that you can read and edit.
+3. **Check the records.** UbiquiDB applies the plan and checks each record against the schema. It reports invalid values and lists source data that the plan did not use.
+4. **Reuse approved plans.** A local [SQLite registry](docs/specs/06-registry.md) stores approved plans and their revisions. UbiquiDB selects a plan when the file structure matches.
+
+The first release targets UTF-8 text, CSV, JSON, static HTML, and PDFs with a text layer. See [input formats](docs/specs/03-input.md) for details.
+
+## Planned TypeScript API
+
+This example uses [the first order file](fixtures/orders.csv) to discover a plan. It applies the plan to a second file with the same columns.
 
 ```ts
 import { discover, extract, parse } from "ubiquidb"
@@ -99,18 +54,34 @@ const sample = "fixtures/orders.csv"
 const document: UbiquiIRDocumentV1 = await parse(sample)
 const plan: UbiquiQLPlanV1 = await discover(sample)
 const result = await extract("fixtures/repeat.csv", { plan })
+
 console.log(document.source.format, result.records)
 ```
 
-## Release sequence
+## Planned command-line interface
 
-| Milestone | Result |
-|---|---|
-| M1 | Build UbiquiIR documents and locate the original data. |
-| M2 | Discover fields and execute a UbiquiQL plan. |
-| M3 | Select a stored plan and detect changes. |
-| M4 | Check the core, model, and DuckDB packages separately. |
-| M5 and M6 | Add document and media adapters. Repeat the backend tests. |
+Create a candidate plan and check its output.
 
-See the [sprint instructions](docs/sprints.md) and [release checks](docs/milestones.md).
-See the [reference list](docs/references.md) for external specifications.
+```sh
+bun run ubiquidb discover fixtures/orders.csv > candidate.json
+bun run ubiquidb extract fixtures/orders.csv --plan candidate.json
+```
+
+After you review the plan, register it and process the next file.
+
+```sh
+bun run ubiquidb register candidate.json --sample fixtures/orders.csv --db plans.db
+bun run ubiquidb extract fixtures/repeat.csv --db plans.db
+```
+
+See the [interface reference](docs/specs/07-interface.md) for options, result fields, and exit codes.
+
+## Offline execution
+
+The default TypeScript interpreter runs plans in Bun. An optional local language model can help [discover a plan](docs/specs/05-discovery.md) for an unfamiliar layout. Reusing an approved plan requires no model call.
+
+The optional [DuckDB backend](docs/specs/11-duckdb.md) runs eligible table operations in memory. SQLite continues to store the plans. Both backends use the same validation and source references.
+
+## License
+
+[MIT](LICENSE)
